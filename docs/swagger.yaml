@@ -1,0 +1,55 @@
+basePath: /api
+definitions:
+  models.Crud:
+    properties:
+      email:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: Simple CRUD API using Gin + Gorm
+  title: CRUD API
+  version: "1.0"
+paths:
+  /crud:
+    get:
+      description: Get list of all crud data
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.Crud'
+            type: array
+      summary: Get all cruds
+      tags:
+      - Crud
+    post:
+      consumes:
+      - application/json
+      description: Create a new crud data
+      parameters:
+      - description: Crud Data
+        in: body
+        name: crud
+        required: true
+        schema:
+          $ref: '#/definitions/models.Crud'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Crud'
+      summary: Create new crud
+      tags:
+      - Crud
+swagger: "2.0"

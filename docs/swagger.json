@@ -1,0 +1,84 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "Simple CRUD API using Gin + Gorm",
+        "title": "CRUD API",
+        "contact": {},
+        "version": "1.0"
+    },
+    "host": "localhost:8080",
+    "basePath": "/api",
+    "paths": {
+        "/crud": {
+            "get": {
+                "description": "Get list of all crud data",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Crud"
+                ],
+                "summary": "Get all cruds",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/models.Crud"
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "description": "Create a new crud data",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Crud"
+                ],
+                "summary": "Create new crud",
+                "parameters": [
+                    {
+                        "description": "Crud Data",
+                        "name": "crud",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/models.Crud"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/models.Crud"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "models.Crud": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}
